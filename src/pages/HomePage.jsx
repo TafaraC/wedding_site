@@ -5,6 +5,7 @@ import IMG1 from '../assets/img1.jpg';
 import img2 from '../assets/img2.jpg';
 import img4 from '../assets/img4.jpg';
 import img5 from '../assets/img5.jpg';
+import img7 from '../assets/img7.jpg';
 
 export default function HomePage() {
   return (
@@ -50,7 +51,7 @@ export default function HomePage() {
           <img src={img2} loading="lazy" decoding="async" alt="Gallery Element 1" />
         </div>
         <div>
-          <img src={img4} loading="lazy" decoding="async" alt="Gallery Element 2" />
+          <img src={img7} loading="lazy" decoding="async" alt="Chiedza and Fred posing together outdoors" />
         </div>
         <div>
           <img src={IMG1} loading="lazy" decoding="async" alt="Gallery Element 3" />
