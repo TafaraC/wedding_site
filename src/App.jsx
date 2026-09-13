@@ -29,7 +29,7 @@ function Navigation() {
         </button>
         <div id="navigation-links" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
-          <NavLink to="/directions" onClick={closeMenu}>Directions</NavLink>
+          <NavLink to="/directions" onClick={closeMenu}>Location & Travel</NavLink>
           <NavLink to="/itinerary" onClick={closeMenu}>Itinerary</NavLink>
           <NavLink to="/dress-code" onClick={closeMenu}>Dress Code</NavLink>
           <NavLink to="/wedding-party" onClick={closeMenu}>Wedding Party</NavLink>

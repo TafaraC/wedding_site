@@ -5,8 +5,12 @@ import look4 from '../assets/dresscode/dcode4.jpg';
 import look5 from '../assets/dresscode/dcode5.jpg';
 import look6 from '../assets/dresscode/dcode6.jpg';
 import look7 from '../assets/dresscode/dcode7.jpg';
+import look8 from '../assets/dresscode/PHOTO-2026-09-10-16-59-22.jpg';
+import look9 from '../assets/dresscode/PHOTO-2026-09-10-16-59-23.jpg';
+import look10 from '../assets/dresscode/PHOTO-2026-09-10-16-59-23 1.jpg';
+import look11 from '../assets/dresscode/PHOTO-2026-09-10-16-59-24.jpg';
 
-const looks = [look1, look2, look3, look4, look5, look6, look7];
+const looks = [look1, look2, look3, look4, look5, look6, look7, look8, look9, look10, look11];
 
 export default function DressCodePage() {
   return (

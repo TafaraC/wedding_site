@@ -63,7 +63,7 @@ export default function HomePage() {
           
           <h3>Getting There</h3>
           <p>Find venue details and local accommodation recommendations.</p>
-          <Link to="/directions" className="action-link-bw-outline">View Directions</Link>
+          <Link to="/directions" className="action-link-bw-outline">Location & Travel</Link>
         </div>
 
         <div className="nav-link-block bg-black-block">

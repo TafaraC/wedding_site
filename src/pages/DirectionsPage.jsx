@@ -15,7 +15,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl,
 });
 
-// Exact GPS Coordinates converted to Decimal Degrees + Physical Addresses
+// Property locations and booking links used by both the map and lodging cards.
 const locations = {
   venue: {
     name: "Red Ivory Venue (Main Reception)",
@@ -45,6 +45,22 @@ const locations = {
       address: "Cnr Old Rustenburg Rd &, R512, Hartbeespoort, 0216",
       desc: "Award-winning riverside resort offering comfortable self-catering chalets.",
       url: "https://www.mountamanzi.co.za/"
+    },
+    {
+      name: "Marina Views Guesthouse",
+      // Coordinates: https://www.travelmyth.com/Hartbeespoort/Hotels/Marina-Views-Guesthouse_tmid4901731
+      coords: [-25.742885, 27.846819],
+      address: "101 Simon Bekker Avenue, Kosmos Village, Hartbeespoort, 0261",
+      desc: "Guesthouse with lake views, an outdoor pool, and private waterfront access.",
+      url: "https://www.marinaviewsguesthouse.co.za/"
+    },
+    {
+      name: "Harties Lake View",
+      // Coordinates: https://www.bedandbreakfast.eu/en/a/tlZoOzdBTfZK/harties-lake-view
+      coords: [-25.739552, 27.851163],
+      address: "131 Paul Kruger Avenue, Hartbeespoort, 0261",
+      desc: "Lodge accommodation with lake views, an outdoor pool, and on-site parking.",
+      url: "https://www.booking.com/hotel/za/haarties-lake-view.html"
     }
   ]
 };
@@ -66,8 +82,8 @@ export default function DirectionsPage() {
         
         <div className="leaflet-map-wrapper">
           <MapContainer 
-            center={locations.venue.coords} 
-            zoom={13} 
+            bounds={[locations.venue.coords, ...locations.accommodations.map(place => place.coords)]}
+            boundsOptions={{ padding: [32, 32] }}
             scrollWheelZoom={false}
             className="custom-leaflet-map"
           >
@@ -110,7 +126,7 @@ export default function DirectionsPage() {
       {/* 3. Recommended Accommodation Cards */}
       <section className="accommodations-section">
         <h2 className="section-heading-bw">Recommended Lodging</h2>
-        <p className="section-helper-text">We have highlighted three wonderful stays nearby for your convenience.</p>
+        <p className="section-helper-text">Explore these nearby stays and follow the links for booking details.</p>
 
         <div className="accom-grid">
           {locations.accommodations.map((place, index) => (

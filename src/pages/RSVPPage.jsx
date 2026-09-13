@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { doc, updateDoc } from 'firebase/firestore';
+import { addDoc, collection } from 'firebase/firestore';
 import { db } from '../firebase/config';
 
 export default function RSVPPage() {
   const [formData, setFormData] = useState({
-    guestCode: '',
     attendance: 'yes',
     preWeddingDinner: '',
     preWeddingDinnerGuests: 1,
@@ -14,6 +13,8 @@ export default function RSVPPage() {
     hasAccommodation: 'no',
     musicRequests: ''
   });
+  const [submissionStatus, setSubmissionStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -45,24 +46,18 @@ export default function RSVPPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (formData.guestCode.trim().length !== 4) {
-      alert("❌ Please enter a valid 4-digit unique guest code.");
+    if (submissionStatus === 'submitting' || submissionStatus === 'success') return;
+    setErrorMessage('');
+    const guestNames = formData.guestNames.map(name => name.trim()).filter(Boolean);
+    if (guestNames.length === 0) {
+      setErrorMessage('Please enter your full name so we know who is responding.');
       return;
-    }
-
-    if (formData.attendance === 'yes') {
-      const validNames = formData.guestNames.filter(name => name.trim() !== '');
-      if (validNames.length === 0) {
-        alert("❌ Please provide at least one guest name.");
-        return;
-      }
     }
 
     const dinnerGuests = Number(formData.preWeddingDinnerGuests);
     if (!['yes', 'no'].includes(formData.preWeddingDinner) ||
         (formData.preWeddingDinner === 'yes' && (!Number.isInteger(dinnerGuests) || dinnerGuests < 1))) {
-      alert('Please select your dinner attendance and provide a valid guest count if attending.');
+      setErrorMessage('Please select your dinner attendance and provide a valid guest count if attending.');
       return;
     }
 
@@ -70,23 +65,24 @@ export default function RSVPPage() {
       preWeddingDinner: formData.preWeddingDinner,
       preWeddingDinnerGuests: formData.preWeddingDinner === 'yes' ? dinnerGuests : 0,
       attendance: formData.attendance,
-      groupSize: formData.guestNames.filter(name => name.trim() !== '').length,
-      guestNames: formData.guestNames.filter(name => name.trim() !== ''),
-      dietary: formData.dietary,
-      otherDietary: formData.otherDietary,
-      hasAccommodation: formData.hasAccommodation,
-      musicRequests: formData.musicRequests,
+      groupSize: guestNames.length,
+      guestNames,
+      dietary: formData.attendance === 'yes' ? formData.dietary : { vegetarian: false, vegan: false, glutenFree: false, nutAllergy: false },
+      otherDietary: formData.attendance === 'yes' ? formData.otherDietary : '',
+      hasAccommodation: formData.attendance === 'yes' ? formData.hasAccommodation : 'no',
+      musicRequests: formData.attendance === 'yes' ? formData.musicRequests : '',
       hasResponded: true, 
       respondedAt: new Date().toISOString()
     };
 
+    setSubmissionStatus('submitting');
     try {
-      const guestDocRef = doc(db, 'guests', formData.guestCode.toUpperCase());
-      await updateDoc(guestDocRef, finalPayload);
-      alert(`🎉 Thank you! Your RSVP has been successfully received.`);
+      await addDoc(collection(db, 'guests'), finalPayload);
+      setSubmissionStatus('success');
     } catch (error) {
-      console.error("Error updating RSVP:", error);
-      alert("❌ We couldn't find that guest code, or there was a network error. Please check your 4-digit code and try again.");
+      console.error('Error submitting RSVP:', error);
+      setSubmissionStatus('idle');
+      setErrorMessage('Your RSVP could not be sent. Please try again. Your answers are still here.');
     }
   };
 
@@ -96,27 +92,16 @@ export default function RSVPPage() {
         
         <header className="form-header">
           <h1 className="rsvp-main-title">RSVP</h1>
-          <p className="rsvp-subtitle">Kindly respond by entering your unique code</p>
+          <p className="rsvp-subtitle">Please share your name and let us know if you can join us.</p>
         </header>
 
-        <form onSubmit={handleSubmit} className="conventional-form">
-          
-          {/* Section 1: Authentication */}
-          <h2 className="form-section-title">Verification</h2>
-          <div className="form-group auth-group">
-            <label htmlFor="guestCode">Unique 4-Digit Guest Code *</label>
-            <input 
-              type="text" 
-              id="guestCode" 
-              maxLength={4} 
-              className="form-control code-input"
-              value={formData.guestCode}
-              onChange={(e) => setFormData(prev => ({ ...prev, guestCode: e.target.value.toUpperCase() }))}
-              placeholder="E.G. A1B2"
-              required
-            />
-            <small className="form-help-text">Found on your physical or digital invitation.</small>
-          </div>
+        {submissionStatus === 'success' ? (
+          <section className="information-panel" role="status">
+            <h2 className="section-heading-bw">Thank you for responding</h2>
+            <p>Your RSVP has been received successfully.</p>
+          </section>
+        ) : (
+        <form onSubmit={handleSubmit} className="conventional-form" aria-busy={submissionStatus === 'submitting'}>
 
           {/* Section 2: Attendance */}
           <h2 className="form-section-title">Attendance</h2>
@@ -130,12 +115,9 @@ export default function RSVPPage() {
             </div>
           </div>
 
-          {/* Section 3: Guest Details & Preferences (Only show if attending) */}
-          {formData.attendance === 'yes' && (
-            <>
               <h2 className="form-section-title">Guest Details</h2>
               <div className="form-group">
-                <label>Names of Attendees (For Seating & Namecards)</label>
+                <p id="guest-names-help" className="form-help-text">Please enter the full names of everyone you are responding for, even if you cannot attend.</p>
                 
                 {formData.guestNames.map((name, index) => (
                   <div key={index} className="dynamic-input-row">
@@ -143,6 +125,8 @@ export default function RSVPPage() {
                       type="text" 
                       className="form-control"
                       placeholder={`Guest ${index + 1} Full Name`} aria-label={`Guest ${index + 1} Full Name`}
+                      aria-describedby="guest-names-help"
+                      autoComplete={index === 0 ? 'name' : 'off'}
                       value={name}
                       onChange={(e) => handleNameChange(index, e.target.value)}
                       required={index === 0}
@@ -164,6 +148,8 @@ export default function RSVPPage() {
                 </button>
               </div>
 
+          {formData.attendance === 'yes' && (
+            <>
               <h2 className="form-section-title">Preferences</h2>
               <div className="form-group">
                 <label>Allergies & Dietary Requirements</label>
@@ -224,10 +210,14 @@ export default function RSVPPage() {
             </div>
           )}
           <div className="form-submit-container">
-            <button type="submit" className="btn-submit">Submit Response</button>
+            {errorMessage && <p className="section-helper-text" role="alert">{errorMessage}</p>}
+            <button type="submit" className="btn-submit" disabled={submissionStatus === 'submitting'}>
+              {submissionStatus === 'submitting' ? 'Sending your RSVP…' : 'Submit Response'}
+            </button>
           </div>
 
         </form>
+        )}
       </div>
     </div>
   );
