@@ -28,7 +28,7 @@ export default function WeddingPartyPage() {
       {groups.filter((group) => group.people.length > 0).map((group) => (
         <section key={group.id} className="wedding-party-section" aria-labelledby={group.id}>
           <h2 id={group.id} className="section-heading-bw">{group.title}</h2>
-          <div className="wedding-party-grid">
+          <div className={`wedding-party-grid${['Bride', 'Groom'].includes(group.folder) ? ' wedding-party-pairs' : ''}`}>
             {group.people.map(({ src, name }) => (
               <figure key={src} className="wedding-party-person">
                 <img src={src} alt={name} loading="lazy" decoding="async" />

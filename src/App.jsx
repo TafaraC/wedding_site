@@ -8,6 +8,7 @@ import ItineraryPage from './pages/ItineraryPage';
 import GiftRegistryPage from './pages/GiftRegistryPage';
 import DressCodePage from './pages/DressCodePage';
 import WeddingPartyPage from './pages/WeddingPartyPage';
+import OurStoryPage from './pages/OurStoryPage';
 import './index.css';
 
 function Navigation() {
@@ -29,6 +30,7 @@ function Navigation() {
         </button>
         <div id="navigation-links" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/our-story" onClick={closeMenu}>Our Story</NavLink>
           <NavLink to="/directions" onClick={closeMenu}>Location & Travel</NavLink>
           <NavLink to="/itinerary" onClick={closeMenu}>Itinerary</NavLink>
           <NavLink to="/dress-code" onClick={closeMenu}>Dress Code</NavLink>
@@ -47,6 +49,7 @@ export default function App() {
       <Navigation />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/our-story" element={<OurStoryPage />} />
         <Route path="/directions" element={<DirectionsPage />} />
         <Route path="/itinerary" element={<ItineraryPage />} />
         <Route path="/dress-code" element={<DressCodePage />} />

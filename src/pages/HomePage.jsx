@@ -37,7 +37,7 @@ export default function HomePage() {
       <section className="story-landscape-strip">
         <div className="story-landscape-text">
           <h2>Our Story</h2>
-          
+          <Link to="/our-story" className="story-read-link">Read our story →</Link>
         </div>
         
         <div className="story-landscape-img-container">
@@ -91,7 +91,7 @@ export default function HomePage() {
           </div>
           <div className="contact-block">
             <h4>Email</h4>
-            <a href="mailto:chiedzachibanda5@gmail.com">chiedzachibanda5@gmail.com</a>
+            <a href="mailto:chibandabrown@gmail.com">chibandabrown@gmail.com</a>
           </div>
         </div>
       </section>

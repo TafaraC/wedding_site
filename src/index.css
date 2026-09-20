@@ -137,7 +137,7 @@ p { overflow-wrap: anywhere; }
   .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .page-content-wrapper { padding-inline: 40px; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1500px) {
   .nav-container { padding: 16px 40px; flex-wrap: nowrap; }
   .menu-toggle { display: none; }
   .nav-links, .nav-links.is-open { display: flex; width: auto; gap: 12px; padding: 0; }
@@ -179,6 +179,34 @@ p { overflow-wrap: anywhere; }
 .countdown-grid > div { text-align: center; border-top: 1px solid #ccc; padding-top: 10px; }
 .countdown-grid strong { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.5rem); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .countdown-grid span { display: block; font-size: 0.65rem; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 6px; }
-@media (max-width: 1359px) {
+@media (max-width: 1499px) {
   .nav-links.is-open { max-height: calc(100svh - 80px); overflow-y: auto; }
+}
+
+/* Story text stays readable; photographs retain their full frames. */
+.our-story-page { max-width: 1240px; }
+.our-story-narrative { margin: 0 auto; }
+.our-story-copy { max-width: 720px; margin: 0 auto; }
+.our-story-chapter + .our-story-chapter { margin-top: 64px; }
+.our-story-chapter h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 16px; }
+.our-story-chapter p { font-size: 1.05rem; line-height: 1.9; color: #444; }
+.our-story-gallery { columns: 2; column-gap: 16px; margin-top: 28px; }
+.our-story-gallery figure { break-inside: avoid; margin: 0 0 24px; }
+.our-story-gallery img { width: 100%; height: auto; }
+.story-read-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: #fff; font-size: 1rem; text-underline-offset: 6px; }
+
+.registry-link { margin-top: 24px; }
+.registry-payment-details { margin-top: 28px; padding: 24px; background: #f6f6f6; }
+.registry-payment-details > div + div { margin-top: 20px; }
+.registry-payment-details dt { color: #555; font-size: .9rem; }
+.registry-payment-details dd { font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .wedding-party-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .wedding-party-pairs figcaption { font-size: clamp(1.2rem, 5vw, 1.8rem); }
+}
+@media (min-width: 900px) {
+  .our-story-chapter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 48px; }
+  .our-story-gallery { margin-top: 0; }
+  .our-story-chapter:nth-child(even) .our-story-copy { grid-column: 2; grid-row: 1; }
+  .our-story-chapter:nth-child(even) .our-story-gallery { grid-column: 1; grid-row: 1; }
 }
