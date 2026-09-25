@@ -8,7 +8,7 @@ export function normalizeResponse(id, data) {
   const rawDate = typeof data.respondedAt?.toDate === 'function' ? data.respondedAt.toDate() : data.respondedAt;
   const date = rawDate ? new Date(rawDate) : null;
   return {
-    id, name: names.join(', ') || text(data.groupName) || 'Unnamed response',
+    id, deleted: data.deleted === true, name: names.join(', ') || text(data.groupName) || 'Unnamed response',
     size: names.length || count(data.groupSize), responded, attendance,
     dinner: responded && ['yes', 'no'].includes(data.preWeddingDinner) ? data.preWeddingDinner : 'pending',
     dinnerGuests: responded && data.preWeddingDinner === 'yes' ? count(data.preWeddingDinnerGuests) : 0,
@@ -21,6 +21,7 @@ export function normalizeResponse(id, data) {
 export const attendanceLabel = value => ({ yes: 'Attending', no: 'Declined', pending: 'No response' })[value];
 export const dinnerLabel = value => ({ yes: 'Attending', no: 'Not attending', pending: 'Not answered' })[value];
 export function summarizeResponses(rows) {
+  rows = rows.filter(row => !row.deleted);
   return {
     responses: rows.filter(row => row.responded).length,
     attending: rows.filter(row => row.attendance === 'yes').reduce((sum, row) => sum + row.size, 0),

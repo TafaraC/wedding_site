@@ -4,6 +4,20 @@ import ExcelJS from 'exceljs';
 import { normalizeResponse, summarizeResponses } from '../src/utils/rsvpDashboard.js';
 import { createRsvpWorkbook } from '../src/utils/exportRsvps.js';
 
+test('Deleted responses leave totals and restoration brings them back without losing details', () => {
+  const original = { hasResponded: true, attendance: 'yes', guestNames: ['A', 'B'], preWeddingDinner: 'yes', preWeddingDinnerGuests: 2, dietary: { vegan: true } };
+  const deleted = normalizeResponse('a', { ...original, deleted: true });
+  assert.equal(deleted.deleted, true);
+  assert.equal(deleted.name, 'A, B');
+  assert.equal(deleted.dietary, 'Vegan');
+  assert.deepEqual(summarizeResponses([deleted]), { responses: 0, attending: 0, declined: 0, dinner: 0, dietary: 0, pending: 0 });
+  const restored = normalizeResponse('a', { ...original, deleted: false });
+  assert.equal(restored.deleted, false);
+  assert.equal(summarizeResponses([restored]).attending, 2);
+  assert.equal(summarizeResponses([restored]).dinner, 2);
+  assert.equal(normalizeResponse('a', original).deleted, false);
+});
+
 test('Counts people, forms and dinner guests separately, including dinner-only guests', () => {
   const rows = [
     normalizeResponse('a', { hasResponded: true, attendance: 'yes', guestNames: ['A', 'B'], preWeddingDinner: 'yes', preWeddingDinnerGuests: 2, dietary: { vegan: true } }),
