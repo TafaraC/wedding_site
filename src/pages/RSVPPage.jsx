@@ -193,7 +193,7 @@ export default function RSVPPage() {
 
           <h2 className="form-section-title">Pre-Wedding Dinner</h2>
           <div className="form-group">
-            <p id="dinner-help" className="section-helper-text">Optional dinner at Red Ivory on 23 April 2027, the night before the wedding. R300 per person.</p>
+            <p id="dinner-help" className="section-helper-text">Optional, informal pre-wedding dinner at Red Ivory on 23 April 2027, the night before the wedding. R300 per person.</p>
             <label htmlFor="preWeddingDinner">Will you join us for the pre-wedding dinner?</label>
             <select id="preWeddingDinner" name="preWeddingDinner" className="form-control select-control"
               value={formData.preWeddingDinner} onChange={handleChange} aria-describedby="dinner-help" required>
