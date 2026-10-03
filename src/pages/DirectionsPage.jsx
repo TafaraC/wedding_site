@@ -21,7 +21,7 @@ const locations = {
     name: "Red Ivory Venue (Main Reception)",
     coords: [-25.75037, 27.78350],
     address: "R560, Hartbeespoort, 0216",
-    url: null,
+    url: "https://redivory.net/accommodation/",
     isVenue: true
   },
   accommodations: [
@@ -99,6 +99,8 @@ export default function DirectionsPage() {
                 <div className="popup-content">
                   <strong>✨ {locations.venue.name}</strong><br />
                   <span style={{ fontSize: '0.8rem', color: '#555' }}>📍 {locations.venue.address}</span>
+                  <p>Guest suites and guest villas are available on the Red Ivory estate.</p>
+                  <a href={locations.venue.url} target="_blank" rel="noopener noreferrer" className="popup-link">View accommodation / Enquire →</a>
                 </div>
               </Popup>
             </Marker>
@@ -124,6 +126,26 @@ export default function DirectionsPage() {
       </section>
 
       {/* 3. Recommended Accommodation Cards */}
+      <section className="accommodations-section" aria-labelledby="venue-accommodation-heading">
+        <h2 id="venue-accommodation-heading" className="section-heading-bw">Stay at Red Ivory</h2>
+        <p className="section-helper-text">Stay on the venue’s estate in guest rooms or villas. Contact Red Ivory directly through their official accommodation page for availability, rates and booking enquiries.</p>
+        <div className="accom-grid">
+          <div className="accom-card">
+            <div>
+              <h3>Red Ivory Guest Suites</h3>
+              <p>Contemporary, air-conditioned guest rooms with en-suite bathrooms, a short walk from the wedding venue.</p>
+            </div>
+            <a href={locations.venue.url} target="_blank" rel="noopener noreferrer" className="btn-outline-black-full">View rooms / Enquire</a>
+          </div>
+          <div className="accom-card">
+            <div>
+              <h3>Red Ivory Guest Villas</h3>
+              <p>Spacious two-bedroom units sharing one bathroom, suited to families or close friends. The villas are a short drive from the wedding venue.</p>
+            </div>
+            <a href={locations.venue.url} target="_blank" rel="noopener noreferrer" className="btn-outline-black-full">View villas / Enquire</a>
+          </div>
+        </div>
+      </section>
       <section className="accommodations-section">
         <h2 className="section-heading-bw">Recommended Lodging</h2>
         <p className="section-helper-text">Explore these nearby stays and follow the links for booking details.</p>
