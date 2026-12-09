@@ -27,7 +27,8 @@ export default function ItineraryPage() {
       <section className="information-panel" aria-labelledby="schedule-heading">
         <p className="information-eyebrow">24 April 2027 · Red Ivory</p>
         <h2 id="schedule-heading" className="section-heading-bw">The Wedding Day</h2>
-        <p>Our wedding day schedule is coming soon. Please check back for ceremony and reception times.</p>
+        <p><strong>Guests may arrive from:</strong> 2:00 PM</p>
+        <p><strong>Wedding start time:</strong> 3:00 PM</p>
       </section>
     </main>
   );
