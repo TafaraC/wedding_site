@@ -8,8 +8,9 @@ export default function GiftRegistryPage() {
       </header>
       <section className="information-panel" aria-labelledby="registry-heading">
         <h2 id="registry-heading" className="section-heading-bw">Your presence is honestly the greatest gift!</h2>
-        <p>For those who would like to spoil us, we’ve added a link to our Hirsch’s gift registry.</p>
-        <a className="action-link-bw-outline registry-link" href="https://www.hirschs.co.za/giftregistry/view/index/id/7PxFYpy1PC3ZNmuYqABQluEfWUCxsw6k/" target="_blank" rel="noopener noreferrer">View our Hirsch’s gift registry</a>
+        <p>For those who would like to spoil us, we’ve added links to our gift registries.</p>
+        <a className="action-link-bw-outline registry-link" href="https://www.yuppiechef.com/yc9859882" target="_blank" rel="noopener noreferrer">View our Yuppiechef registry</a>
+        <a className="action-link-bw-outline registry-link" href="https://www.hirschs.co.za/giftregistry/view/index/id/7PxFYpy1PC3ZNmuYqABQluEfWUCxsw6k/" target="_blank" rel="noopener noreferrer">View our Hirsch’s registry</a>
         <p>We’re also saving towards a few big purchases, so monetary gifts are very welcome and would mean so much to us.</p>
         <dl className="registry-payment-details">
           <div><dt>PayPal username</dt><dd>ChibandaBrown</dd></div>
